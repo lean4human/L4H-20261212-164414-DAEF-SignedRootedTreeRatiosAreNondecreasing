@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-164414-DAEF-SignedRootedTreeRatiosAreNondecreasing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $t_k$ count the equivalence classes of connected signed rooted trees on $k$ vertices. Is it true that for every pair of integers $n,m$ with $2\\le n\\le m$,\n\n$$\\frac{t_n}{t_{n-1}}\\le\\frac{t_m}{t_{m-1}}\\,?$$",
+          "title": "Global monotonicity of signed rooted tree count ratios",
+          "value": "The question tests whether the counts of equivalence classes of signed rooted trees are log-convex from the first comparable pair of ratios. The first few counts already determine the answer to this global assertion."
+        },
+        "zh": {
+          "statement": "设 $t_k$ 为恰有 $k$ 个顶点的连通带符号有根树的等价类数。对每一对满足 $2\\le n\\le m$ 的整数 $n,m$，是否都有\n\n$$\\frac{t_n}{t_{n-1}}\\le\\frac{t_m}{t_{m-1}}\\,?$$",
+          "title": "带符号有根树相邻计数比值的全局单调性",
+          "value": "此问检验带符号有根树的等价类计数从第一对可比较的比值起是否满足对数凸性。最初几项计数已足以判定这个全局命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yunhyung Cho",
+          "Eunjeong Lee",
+          "Mikiya Masuda",
+          "Seonjeong Park"
+        ],
+        "locator": "Section Four, page seven, Question Four dot Five, the global monotonicity clause for the connected tree ratios.",
+        "path": "README.md",
+        "prior_credit": "Cho, Lee, Masuda, and Park give the three tree counts in Table One of the same version. The counts imply a strict decrease between the ratios with numerator sizes three and four. The pinned Trureturing formalization derives the counts from the signed tree equivalence classes and verifies the decrease in Lean.",
+        "revision": "7740e583b4e627096744fa840a77ec7ae1d085ab",
+        "sha256": "2a14d0721ccefe075a8c83e778e8da610c3d5b37427de086a2235fbc1c80a7c6"
+      },
+      "state": "preparing",
+      "target_digest": "3750ccd7ae12811b1cc5ead016b0554054c1a75db7de137228b412dba45b45c4"
+    }
+  }
 }
