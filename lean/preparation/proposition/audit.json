@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unique vertex of a one-vertex tree is the root and its sign field has the forced dummy value. Size zero is outside the ratios.",
+      "clause": "connected-signed-tree",
+      "conclusion": "The structure represents the labeled connected signed rooted trees of the source before taking their equivalence classes.",
+      "definitions": "A fixed root reached by all vertices gives a connected acyclic parent tree after omitting the dummy root loop. The sign at each nonroot child belongs to its parent edge.",
+      "dependencies": "A rooted tree has a unique parent on the path to its root, and any tree of the given size can be labeled by the finite vertex type.",
+      "hypotheses": "The vertex count is fixed and the tree is connected. There is no branching or height restriction beyond the finite vertex set.",
+      "nonvacuity": "An endpoint-rooted path with all edge signs positive provides a representative at each positive size.",
+      "quantifiers": "For every positive size, the labels range over the specified finite vertex set. Every vertex must reach the distinguished root.",
+      "scope_and_credit": "Section Three defines the signed equivalence for rooted forests. Section Four restricts to the connected classes for the tree count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf flip is the identity. A root flip changes all its child edges and leaves the dummy root sign fixed. A flip at a nonroot parent leaves its incoming edge unchanged.",
+      "clause": "signs-and-equivalence",
+      "conclusion": "The generated equivalence identifies the same connected signed rooted trees as the relation of the original paper.",
+      "definitions": "The flip toggles a sign at a nonroot vertex exactly when its parent is selected. The two constructors implement signed rooted isomorphism and the single-parent flip.",
+      "dependencies": "The rooted parent map determines the edge bijection. An inverse relabeling reverses an isomorphism and applying the same flip twice restores the original signs.",
+      "hypotheses": "Both representatives have the same finite vertex count and the two signs are represented by Boolean values.",
+      "nonvacuity": "Every representative has a quotient class, and a two-vertex tree already exhibits the operation on an actual edge.",
+      "quantifiers": "A flip may be applied at any vertex. The relabeling is a bijection of all vertices and preserves the root, each parent relation, and each edge sign.",
+      "scope_and_credit": "These are the operations defined by Cho, Lee, Masuda, and Park in Section Three on page four, restricted to their connected trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single vertex gives a single class. The empty vertex type admits no distinguished root and does not enter the ratios.",
+      "clause": "quotient-count",
+      "conclusion": "The quotient cardinality is the connected-tree count at the beginning of Section Four.",
+      "definitions": "Taking the natural cardinality of the quotient counts the classes for the equivalence closure of the moves. The isomorphism generator removes vertex labels.",
+      "dependencies": "The quotient identifies the generators and their equivalence closure. Finiteness follows from the finite parent, root, and sign data.",
+      "hypotheses": "The parent, root, and sign data range over finite types. The remaining structure fields assert propositions about those data.",
+      "nonvacuity": "A path at each positive size gives an element of the finite quotient and hence a positive count.",
+      "quantifiers": "There is one quotient for each size, and the size stays fixed throughout each chain of generating moves.",
+      "scope_and_credit": "Section Four on page six defines the count using the connected classes of the authors’ signed rooted forest quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero Lean takes the count at size two over the count at size one. No comparison uses the count at size zero.",
+      "clause": "positive-denominators-and-indexing",
+      "conclusion": "The ratio agrees with the paper’s consecutive-count ratio and has its usual order in the rational numbers.",
+      "definitions": "The numerator uses the size two above a shifted index and the denominator uses the size one above it. The counts are coerced into the rationals before division.",
+      "dependencies": "This uses the fixed finite tree quotient, the existence of a rooted path, and rational division of natural counts.",
+      "hypotheses": "Positive-size counts are positive by the rooted-path representative, so both denominator counts are positive consequences of the definitions.",
+      "nonvacuity": "The endpoint-rooted path is available at every denominator size, so its class gives a nonzero denominator.",
+      "quantifiers": "Both ordered ratio indices range over all natural numbers after subtracting two from the paper’s numerator sizes.",
+      "scope_and_credit": "The paper uses consecutive tree counts starting at numerator size two. The bilingual assumptions make the positivity and rational division conventions explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices give equality. Sizes three and four correspond to shifted indices one and two, which give the counterexample.",
+      "clause": "global-weak-monotonicity",
+      "conclusion": "The earlier ratio is at most the later ratio over the entire connected-tree sequence. A strict decrease refutes this universal claim.",
+      "definitions": "Monotone uses the weak order on the rational ratios. Shifting both indices preserves order and each denominator uses the predecessor size.",
+      "dependencies": "The comparisons use the connected-tree quotient, positive denominators, and rational order. The pinned Trureturing declaration verifies a decrease for this quotient.",
+      "hypotheses": "An individual comparison assumes that its first index is at most its second. The natural index type and the shift enforce the lower bound on sizes.",
+      "nonvacuity": "The comparison ranges over distinct indices as well. Table One gives counts one, three, and seven at the three consecutive sizes used for a strict decrease.",
+      "quantifiers": "Lean requires the weak comparison for every ordered pair of natural indices. Adding two to each index gives exactly the ordered integer pairs of numerator sizes starting at two.",
+      "scope_and_credit": "The four source authors explicitly asked this subquestion. Their Table One supplies the counterexample counts. The later work treats separate upper bounds and eventual increase.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa0ac9a64e4ad61517f0a72a8bf9443aaa8f63eae99fafe49ba0bf7f479722fd",
+  "repository": "lean4human/L4H-20261212-164414-DAEF-SignedRootedTreeRatiosAreNondecreasing",
+  "reviewer_operation": "site-review-zJLOS9RWXy-v0a002I5gQg2Jq1u4KodfTr9gR8KBoBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In the first preprint version, Section Three defines the signed equivalence and Section Four defines its connected-tree count. The connected-tree increasing clause is explicitly asked on page seven. The shifted indices exhaust the paper’s ratio range and the weak comparison expresses the stated reading of increasing. The prose immediately before the question asserts increase in the initial range, but the tree row of Table One gives a strict decrease within that range. The table gives all counts needed for the counterexample and the pinned Lean result verifies the same direction.",
+  "source_digest": "2a14d0721ccefe075a8c83e778e8da610c3d5b37427de086a2235fbc1c80a7c6",
+  "target_id": "proposition"
+}
