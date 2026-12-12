@@ -24,6 +24,30 @@
           "value": "此问检验带符号有根树的等价类计数从第一对可比较的比值起是否满足对数凸性。最初几项计数已足以判定这个全局命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The first ratio uses sizes two and one, and equal indices are allowed. Sizes three and four supply the pair for the counterexample.",
+        "correspondence": {
+          "conclusion": "The weak comparison asserts that every earlier consecutive tree ratio is at most every later consecutive tree ratio.",
+          "correspondence": "The shifted natural index plus two gives the numerator size in the paper. Its predecessor is the denominator size, and the comparison is in the rationals.",
+          "definitions": "The count is the cardinality of the quotient of connected signed rooted trees under rooted signed isomorphisms and the single-parent flips of Section Three.",
+          "hypotheses": "The first numerator size is at least two and the second is at least the first. Rooted paths supply positive counts at both denominator sizes.",
+          "reviewer": "site-review-zJLOS9RWXy-v0a002I5gQg2Jq1u4KodfTr9gR8KBoBU",
+          "scope": "The target covers global weak monotonicity of the connected-tree ratio. The same decrease answers the strict reading of increasing. The forest comparisons and both upper bounds are distinct subquestions.",
+          "source_statement": "The connected-tree sequence is one of the two ratio sequences named in Question Four dot Five on page seven of the first preprint version."
+        },
+        "dependencies": "Section Three supplies the local equivalence, Section Four defines its connected-tree count, and the target relies on finite quotients and rational order.",
+        "domains": "The trees have finite vertex sets with the specified cardinality. The shifted indices range over all natural numbers and the ratios are rational.",
+        "evidence": {
+          "audit_sha256": "64538f394250c9b3c2142b99df76f034e38f81f89040bd55f36626c59b1ab557",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa0ac9a64e4ad61517f0a72a8bf9443aaa8f63eae99fafe49ba0bf7f479722fd"
+        },
+        "nonvacuity": "At every positive size the all-positive rooted path represents at least one class. This includes the single vertex at the first denominator size.",
+        "preparer": "site-publication-7740e583b4e627096744fa840a77ec7ae1d085ab",
+        "reviewer": "site-review-zJLOS9RWXy-v0a002I5gQg2Jq1u4KodfTr9gR8KBoBU",
+        "source_sha256": "2a14d0721ccefe075a8c83e778e8da610c3d5b37427de086a2235fbc1c80a7c6",
+        "target_digest": "3750ccd7ae12811b1cc5ead016b0554054c1a75db7de137228b412dba45b45c4"
+      },
       "source": {
         "authors": [
           "Yunhyung Cho",
@@ -37,7 +61,7 @@
         "revision": "7740e583b4e627096744fa840a77ec7ae1d085ab",
         "sha256": "2a14d0721ccefe075a8c83e778e8da610c3d5b37427de086a2235fbc1c80a7c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3750ccd7ae12811b1cc5ead016b0554054c1a75db7de137228b412dba45b45c4"
     }
   }
